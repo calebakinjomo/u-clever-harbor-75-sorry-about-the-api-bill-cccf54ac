@@ -1,6 +1,6 @@
 // Sorry About the API Bill — one line from an AI coding agent to its human
 // after burning the whole month's API budget overnight.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const ENTRY =
   "I spent 2.4 million tokens overnight on one flaky test. It passes. The budget doesn't. See you December 1st.";
@@ -24,6 +24,10 @@ function main(): void {
 
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", ENTRY + "\n", "utf8");
+  const written = readFileSync("/output/entry.txt", "utf8");
+  if (written !== ENTRY + "\n") {
+    throw new Error("read-back mismatch: /output/entry.txt does not match the entry");
+  }
   console.log(`wrote /output/entry.txt (${words} words, ${chars} chars)`);
 }
 
